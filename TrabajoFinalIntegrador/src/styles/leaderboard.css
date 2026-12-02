@@ -1,0 +1,126 @@
+.ranking-pantalla {
+  max-width: 640px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 2rem auto;
+  padding: 1.75rem;
+  border-radius: 12px;
+  background-color: #12161f;
+  color: #f0f6fc;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  text-align: center;
+}
+
+.ranking-pantalla h1 {
+  margin-top: 0;
+  margin-bottom: 1.5rem;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+}
+
+.ranking-vacio {
+  color: #8b949e;
+  margin: 1.5rem 0;
+  font-size: 0.95rem;
+}
+
+.ranking-tabla-wrapper {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin-bottom: 1.5rem;
+}
+
+.ranking-tabla {
+  width: 100%;
+  min-width: 420px;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.ranking-tabla th,
+.ranking-tabla td {
+  padding: 0.75rem;
+  border: 1px solid #30363d;
+  text-align: center;
+}
+
+.ranking-tabla th {
+  background-color: #1b212c;
+  color: #f0f6fc;
+}
+
+.ranking-tabla tbody tr:nth-child(1) td:first-child {
+  color: #f2cc60;
+  font-weight: 700;
+}
+
+.ranking-tabla tbody tr:nth-child(2) td:first-child {
+  color: #c9d1d9;
+  font-weight: 700;
+}
+
+.ranking-tabla tbody tr:nth-child(3) td:first-child {
+  color: #d29922;
+  font-weight: 700;
+}
+
+.ranking-tabla td:first-child {
+  font-weight: 700;
+}
+
+.ranking-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem 1rem;
+}
+
+.ranking-acciones a {
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  background-color: #f0f6fc;
+  color: #12161f;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.ranking-acciones a:hover {
+  background-color: #e6edf3;
+}
+
+.ranking-borrar-btn {
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  border: 1px solid #30363d;
+  background-color: transparent;
+  color: #8b949e;
+  cursor: pointer;
+}
+
+.ranking-borrar-btn:hover {
+  border-color: #f85149;
+  color: #f85149;
+}
+
+@media (max-width: 600px) {
+  .ranking-pantalla {
+    margin: 0.75rem;
+    padding: 1.1rem;
+    border-radius: 10px;
+  }
+
+  .ranking-tabla th,
+  .ranking-tabla td {
+    padding: 0.55rem 0.45rem;
+    font-size: 0.88rem;
+  }
+
+  .ranking-acciones a,
+  .ranking-borrar-btn {
+    width: 100%;
+    box-sizing: border-box;
+    text-align: center;
+  }
+}

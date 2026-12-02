@@ -1,0 +1,173 @@
+.juego-pantalla {
+  max-width: 580px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 2rem auto;
+  padding: 1.75rem;
+  border-radius: 12px;
+  background-color: #12161f;
+  color: #f0f6fc;
+  font-family: system-ui, -apple-system, sans-serif;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+}
+
+.juego-header {
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.juego-header h1 {
+  margin: 0 0 0.5rem 0;
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+}
+
+.juego-link {
+  color: #79c0ff;
+  text-decoration: underline;
+  font-size: 0.95rem;
+}
+
+.juego-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+.stat-card {
+  background-color: #1b212c;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 0.75rem 0.5rem;
+  text-align: center;
+  min-width: 0;
+}
+
+.stat-label {
+  display: block;
+  font-size: 0.85rem;
+  color: #8b949e;
+  margin-bottom: 0.25rem;
+}
+
+.stat-value {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #56d364;
+  overflow-wrap: anywhere;
+}
+
+.juego-inicio {
+  text-align: center;
+  background-color: #1b212c;
+  border: 1px solid #30363d;
+  border-radius: 8px;
+  padding: 1.1rem;
+  margin-bottom: 1rem;
+}
+
+.juego-inicio p {
+  margin: 0 0 0.85rem 0;
+  color: #c9d1d9;
+  font-size: 0.95rem;
+}
+
+.juego-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.juego-input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #30363d;
+  background-color: #0d1117;
+  color: #f0f6fc;
+  font-size: 1rem;
+}
+
+.juego-btn {
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  border: none;
+  background-color: #2ea043;
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.juego-btn:hover:not(:disabled) {
+  background-color: #3fb950;
+}
+
+.juego-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.juego-feedback {
+  color: #56d364;
+  font-weight: 600;
+  text-align: center;
+  margin: 0.75rem 0;
+  overflow-wrap: anywhere;
+}
+
+.palabras-seccion {
+  margin-top: 1.5rem;
+  border-top: 1px solid #30363d;
+  padding-top: 1rem;
+}
+
+.palabras-vacio {
+  color: #8b949e;
+  margin: 0.5rem 0 0;
+  font-size: 0.92rem;
+}
+
+.palabras-lista {
+  list-style: none;
+  padding: 0;
+  margin: 0.75rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.palabra-chip {
+  background-color: #1b212c;
+  border: 1px solid #30363d;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  font-size: 0.9rem;
+}
+
+.palabra-chip span {
+  color: #56d364;
+  margin-left: 0.25rem;
+}
+
+@media (max-width: 600px) {
+  .juego-pantalla {
+    margin: 0.75rem;
+    padding: 1.1rem;
+    border-radius: 10px;
+  }
+
+  .juego-stats {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .juego-form {
+    flex-direction: column;
+  }
+
+  .juego-btn {
+    width: 100%;
+  }
+}
