@@ -3,19 +3,40 @@ const LAST_GAME_KEY = "lastGameResult";
 const MAX_ENTRIES = 10;
 
 export const saveLastGameResult = (result) => {
-  localStorage.setItem(LAST_GAME_KEY, JSON.stringify(result));
+  localStorage.setItem(
+    LAST_GAME_KEY,
+    JSON.stringify({
+      ...result,
+      finishedByTimer: true,
+      consumed: false,
+    })
+  );
 };
 
-export const getLastGameResult = () => {
+export const consumeLastGameResult = () => {
   try {
     const raw = localStorage.getItem(LAST_GAME_KEY);
-    const parsed = raw ? JSON.parse(raw) : null;
+    if (!raw) return null;
+
+    const parsed = JSON.parse(raw);
+    if (!parsed || !parsed.finishedByTimer || parsed.consumed) {
+      return null;
+    }
+
+    localStorage.setItem(
+      LAST_GAME_KEY,
+      JSON.stringify({
+        ...parsed,
+        consumed: true,
+      })
+    );
+
     return {
       score: Number(parsed?.score ?? 0),
       usedWords: Array.isArray(parsed?.usedWords) ? parsed.usedWords : [],
     };
   } catch {
-    return { score: 0, usedWords: [] };
+    return null;
   }
 };
 
@@ -32,7 +53,7 @@ export const getLeaderboard = () => {
 export const qualifiesForTop10 = (score, leaderboard) => {
   if (score <= 0) return false;
   if (leaderboard.length < MAX_ENTRIES) return true;
-  const lowestScore = leaderboard[leaderboard.length - 1].score;
+  const lowestScore = Math.min(...leaderboard.map((item) => Number(item.score ?? 0)));
   return score > lowestScore;
 };
 
@@ -53,8 +74,4 @@ export const saveScoreToLeaderboard = ({ name, score, wordsCount }) => {
 
   localStorage.setItem(LEADERBOARD_KEY, JSON.stringify(updated));
   return updated;
-};
-
-export const clearLeaderboard = () => {
-  localStorage.removeItem(LEADERBOARD_KEY);
 };

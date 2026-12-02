@@ -1,6 +1,7 @@
 .ranking-pantalla {
   max-width: 640px;
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   margin: 2rem auto;
   padding: 1.75rem;
@@ -26,23 +27,25 @@
 
 .ranking-tabla-wrapper {
   width: 100%;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
+  min-width: 0;
   margin-bottom: 1.5rem;
 }
 
 .ranking-tabla {
   width: 100%;
-  min-width: 420px;
+  min-width: 0;
+  table-layout: fixed;
   border-collapse: collapse;
   font-variant-numeric: tabular-nums;
 }
 
 .ranking-tabla th,
 .ranking-tabla td {
-  padding: 0.75rem;
+  padding: 0.75rem 0.5rem;
   border: 1px solid #30363d;
   text-align: center;
+  overflow-wrap: break-word;
+  word-break: normal;
 }
 
 .ranking-tabla th {
@@ -84,28 +87,16 @@
   color: #12161f;
   text-decoration: none;
   font-weight: 600;
+  box-sizing: border-box;
 }
 
 .ranking-acciones a:hover {
   background-color: #e6edf3;
 }
 
-.ranking-borrar-btn {
-  padding: 0.6rem 1.2rem;
-  border-radius: 6px;
-  border: 1px solid #30363d;
-  background-color: transparent;
-  color: #8b949e;
-  cursor: pointer;
-}
-
-.ranking-borrar-btn:hover {
-  border-color: #f85149;
-  color: #f85149;
-}
-
 @media (max-width: 600px) {
   .ranking-pantalla {
+    width: auto;
     margin: 0.75rem;
     padding: 1.1rem;
     border-radius: 10px;
@@ -113,14 +104,18 @@
 
   .ranking-tabla th,
   .ranking-tabla td {
-    padding: 0.55rem 0.45rem;
-    font-size: 0.88rem;
+    padding: 0.55rem 0.35rem;
+    font-size: 0.85rem;
   }
 
-  .ranking-acciones a,
-  .ranking-borrar-btn {
+  .ranking-acciones a {
     width: 100%;
-    box-sizing: border-box;
     text-align: center;
+  }
+}
+
+@media (max-width: 360px) {
+  .ranking-tabla .col-extra {
+    display: none;
   }
 }

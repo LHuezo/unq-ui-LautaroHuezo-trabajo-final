@@ -14,38 +14,39 @@ export const Juego = () => {
   const [usedWords, setUsedWords] = useState([]);
   const [currentWord, setCurrentWord] = useState("");
   const [timeLeft, setTimeLeft] = useState(TURN_SECONDS);
-  const [feedback, setFeedback] = useState("");
+  const [errorMsg, setErrorMsg] = useState("");
   const [isChecking, setIsChecking] = useState(false);
 
+  const hasTimerStarted = hasStarted && usedWords.length > 0;
   const lastWord = usedWords.length > 0 ? usedWords[usedWords.length - 1] : null;
   const requiredLetter = lastWord ? lastWord[lastWord.length - 1] : null;
 
   const handleStartGame = () => {
+    localStorage.removeItem("lastGameResult");
     setScore(0);
     setUsedWords([]);
     setCurrentWord("");
     setTimeLeft(TURN_SECONDS);
-    setFeedback("");
+    setErrorMsg("");
     setIsChecking(false);
     setHasStarted(true);
   };
 
-  // El contador solo corre cuando el juego ya empezó
   useEffect(() => {
-    if (!hasStarted || isChecking) return;
+    if (!hasTimerStarted || isChecking) return;
 
     if (timeLeft <= 0) {
       saveLastGameResult({ score, usedWords });
       navigate("/juego-finalizado", { replace: true });
       return;
     }
-    
+
     const timer = setInterval(() => {
       setTimeLeft((prev) => prev - 1);
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [hasStarted, timeLeft, isChecking, navigate, score, usedWords]);
+  }, [hasTimerStarted, timeLeft, isChecking, navigate, score, usedWords]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -54,32 +55,31 @@ export const Juego = () => {
     const cleanWord = currentWord.trim().toLowerCase();
 
     if (!cleanWord) {
-      setFeedback("Escribí una palabra antes de enviar.");
+      setErrorMsg("Escribí una palabra antes de enviar.");
       return;
     }
 
     if (usedWords.includes(cleanWord)) {
-      setFeedback("La palabra ya fue utilizada.");
+      setErrorMsg("La palabra ya fue utilizada.");
       return;
     }
 
     if (requiredLetter && cleanWord[0] !== requiredLetter) {
-      setFeedback(
+      setErrorMsg(
         `La palabra no respeta la regla de encadenamiento (debe empezar con "${requiredLetter.toUpperCase()}").`
       );
       return;
     }
 
     setIsChecking(true);
-    setFeedback("");
+    setErrorMsg("");
 
     try {
       const apiResponse = await validateWord(cleanWord);
       const exists = Boolean(apiResponse?.data?.exists ?? apiResponse?.exists);
 
       if (!exists) {
-        setFeedback("La palabra no existe.");
-        setIsChecking(false);
+        setErrorMsg("La palabra no existe.");
         return;
       }
 
@@ -89,7 +89,7 @@ export const Juego = () => {
       setTimeLeft(TURN_SECONDS);
     } catch (error) {
       const apiError = error?.response?.data?.error;
-      setFeedback(
+      setErrorMsg(
         apiError
           ? `No se pudo validar la palabra (${apiError}).`
           : "Error de conexión al validar la palabra. Intentá nuevamente."
@@ -104,7 +104,7 @@ export const Juego = () => {
       <header className="juego-header">
         <h1>Cadena de Palabras</h1>
         <Link className="juego-link" to="/leaderboard">
-          Ver Leaderboard
+          Ver ranking
         </Link>
       </header>
 
@@ -130,7 +130,8 @@ export const Juego = () => {
       {!hasStarted ? (
         <section className="juego-inicio">
           <p>
-            Presioná el botón para iniciar el cronómetro de 15 segundos y empezar a jugar.
+            Presioná el botón para habilitar el tablero. El cronómetro de 15 segundos
+            comenzará cuando ingreses tu primera palabra válida.
           </p>
           <button
             className="juego-btn"
@@ -148,7 +149,7 @@ export const Juego = () => {
             value={currentWord}
             onChange={(e) => {
               setCurrentWord(e.target.value);
-              if (feedback) setFeedback("");
+              if (errorMsg) setErrorMsg("");
             }}
             placeholder={
               requiredLetter
@@ -164,9 +165,9 @@ export const Juego = () => {
         </form>
       )}
 
-      {feedback && (
-        <p className="juego-feedback" role="alert">
-          {feedback}
+      {errorMsg && (
+        <p className="juego-feedback juego-feedback--error" role="alert">
+          {errorMsg}
         </p>
       )}
 
@@ -176,8 +177,8 @@ export const Juego = () => {
           <p className="palabras-vacio">Todavía no ingresaste ninguna palabra válida.</p>
         ) : (
           <ul className="palabras-lista">
-            {usedWords.map((word, index) => (
-              <li className="palabra-chip" key={`${word}-${index}`}>
+            {usedWords.map((word) => (
+              <li className="palabra-chip" key={word}>
                 {word} <span>(+{word.length} pts)</span>
               </li>
             ))}

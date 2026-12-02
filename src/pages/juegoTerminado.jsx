@@ -1,7 +1,7 @@
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import {
-  getLastGameResult,
+  consumeLastGameResult,
   getLeaderboard,
   qualifiesForTop10,
   saveScoreToLeaderboard,
@@ -11,14 +11,23 @@ import "../styles/juegoTerminado.css";
 export const JuegoTerminado = () => {
   const navigate = useNavigate();
 
-  const { score, usedWords } = useMemo(() => getLastGameResult(), []);
-
+  const [gameResult] = useState(() => consumeLastGameResult());
   const [playerName, setPlayerName] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
-  const [alreadySaved, setAlreadySaved] = useState(false);
 
-  const currentLeaderboard = useMemo(() => getLeaderboard(), []);
-  const canEnterLeaderboard = !alreadySaved && qualifiesForTop10(score, currentLeaderboard);
+  useEffect(() => {
+    if (!gameResult) {
+      navigate("/", { replace: true });
+    }
+  }, [gameResult, navigate]);
+
+  if (!gameResult) {
+    return null;
+  }
+
+  const { score, usedWords } = gameResult;
+  const currentLeaderboard = getLeaderboard();
+  const canEnterLeaderboard = qualifiesForTop10(score, currentLeaderboard);
 
   const handleSaveScore = (e) => {
     e.preventDefault();
@@ -35,7 +44,6 @@ export const JuegoTerminado = () => {
       wordsCount: usedWords.length,
     });
 
-    setAlreadySaved(true);
     setErrorMsg("");
     navigate("/leaderboard");
   };

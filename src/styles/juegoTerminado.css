@@ -1,6 +1,7 @@
 .fin-pantalla {
   max-width: 520px;
   width: 100%;
+  min-width: 0;
   box-sizing: border-box;
   margin: 2.5rem auto;
   padding: 2rem;
@@ -31,6 +32,7 @@
   font-weight: 800;
   color: #56d364;
   margin: 0 0 0.4rem 0;
+  overflow-wrap: anywhere;
 }
 
 .fin-palabras {
@@ -45,6 +47,7 @@
   border-radius: 8px;
   background-color: #1b212c;
   border: 1px solid #30363d;
+  min-width: 0;
 }
 
 .top10-box h2 {
@@ -92,6 +95,7 @@
   color: #12161f;
   font-weight: 700;
   cursor: pointer;
+  box-sizing: border-box;
 }
 
 .top10-submit:hover {
@@ -103,6 +107,7 @@
   font-size: 0.9rem;
   font-weight: 600;
   margin: 0.65rem 0 0;
+  overflow-wrap: anywhere;
 }
 
 .fin-sin-cupo {
@@ -127,6 +132,7 @@
 
 @media (max-width: 600px) {
   .fin-pantalla {
+    width: auto;
     margin: 0.75rem;
     padding: 1.25rem;
     border-radius: 10px;

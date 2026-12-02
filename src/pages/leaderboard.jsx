@@ -1,10 +1,11 @@
-import { useState } from "react";
 import { Link } from "react-router-dom";
 import { getLeaderboard } from "../services/gameStorage";
 import "../styles/leaderboard.css";
 
 export const LeaderboardPage = () => {
-  const [entries] = useState(() => getLeaderboard());
+  const entries = [...getLeaderboard()]
+    .sort((a, b) => Number(b.score ?? 0) - Number(a.score ?? 0))
+    .slice(0, 10);
 
   return (
     <main className="ranking-pantalla">
@@ -22,8 +23,8 @@ export const LeaderboardPage = () => {
                 <th>#</th>
                 <th>Jugador</th>
                 <th>Puntaje</th>
-                <th>Palabras</th>
-                <th>Fecha</th>
+                <th className="col-extra">Palabras</th>
+                <th className="col-extra">Fecha</th>
               </tr>
             </thead>
             <tbody>
@@ -32,8 +33,8 @@ export const LeaderboardPage = () => {
                   <td>{index + 1}</td>
                   <td>{entry.name}</td>
                   <td>{entry.score}</td>
-                  <td>{entry.wordsCount ?? "-"}</td>
-                  <td>{entry.date ?? "-"}</td>
+                  <td className="col-extra">{entry.wordsCount ?? "-"}</td>
+                  <td className="col-extra">{entry.date ?? "-"}</td>
                 </tr>
               ))}
             </tbody>
