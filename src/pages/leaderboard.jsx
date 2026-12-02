@@ -1,15 +1,10 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { clearLeaderboard, getLeaderboard } from "../services/gameStorage";
+import { getLeaderboard } from "../services/gameStorage";
 import "../styles/leaderboard.css";
 
 export const LeaderboardPage = () => {
-  const [entries, setEntries] = useState(() => getLeaderboard());
-
-  const handleClear = () => {
-    clearLeaderboard();
-    setEntries([]);
-  };
+  const [entries] = useState(() => getLeaderboard());
 
   return (
     <main className="ranking-pantalla">
@@ -48,15 +43,6 @@ export const LeaderboardPage = () => {
 
       <div className="ranking-acciones">
         <Link to="/">Volver al juego</Link>
-        {entries.length > 0 && (
-          <button
-            className="ranking-borrar-btn"
-            type="button"
-            onClick={handleClear}
-          >
-            Borrar ranking
-          </button>
-        )}
       </div>
     </main>
   );
