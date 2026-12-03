@@ -17,3 +17,6 @@ Para descargar y instalar el proyecto hacemos lo siguiente:
 -ejecutamos npm run dev para correr el proyecto
 
 -por ultimo en tu navegador escribis localhost http://localhost:5173/ y ya podes empezar a jugar
+
+**ACLARACION**
+Para emepzar a jugar hay que apretar el boton de inicion y el contador empezara a ir bajando una vez  escribas una palabra valida
